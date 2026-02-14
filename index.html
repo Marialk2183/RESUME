@@ -4,59 +4,96 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Maria Lokandwala - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
         body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #0a0a23, #1a1a3a);
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a23 0%, #1a1a3a 50%, #0f0f2e 100%);
             color: #fff;
             overflow-x: hidden;
             cursor: none;
+            line-height: 1.6;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
         }
         .navbar {
-            background: linear-gradient(90deg, rgba(0, 0, 0, 0.9), rgba(20, 20, 50, 0.9));
-            backdrop-filter: blur(12px);
-            box-shadow: 0 4px 15px rgba(57, 255, 20, 0.2);
-            padding: 1rem 0;
-            transition: all 0.3s ease;
+            background: linear-gradient(90deg, rgba(10, 10, 35, 0.95), rgba(26, 26, 58, 0.95));
+            backdrop-filter: blur(20px) saturate(180%);
+            box-shadow: 0 8px 32px rgba(57, 255, 20, 0.15), 0 0 0 1px rgba(57, 255, 20, 0.1);
+            padding: 1.2rem 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .navbar.scrolled {
-            background: linear-gradient(90deg, rgba(0, 0, 0, 0.95), rgba(20, 20, 50, 0.95));
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.98), rgba(20, 20, 50, 0.98));
+            box-shadow: 0 8px 32px rgba(57, 255, 20, 0.25);
+            padding: 0.8rem 0;
         }
         .nav-link {
             position: relative;
-            font-size: 1.1rem;
+            font-size: 0.95rem;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            padding: 0.5rem 1rem;
-            transition: all 0.3s ease;
+            letter-spacing: 1.5px;
+            padding: 0.6rem 1.2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 8px;
+        }
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: linear-gradient(135deg, rgba(57, 255, 20, 0.1), rgba(57, 255, 20, 0.05));
+            border-radius: 8px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
         }
         .nav-link::after {
             content: '';
             position: absolute;
             width: 0;
-            height: 2px;
-            bottom: -4px;
-            left: 0;
-            background: #39ff14;
-            transition: width 0.3s ease;
-            box-shadow: 0 0 8px #39ff14;
+            height: 3px;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #39ff14, #00ff88);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.6);
+            border-radius: 2px;
+        }
+        .nav-link:hover::before {
+            width: 100%;
         }
         .nav-link:hover::after {
-            width: 100%;
+            width: 80%;
         }
         .nav-link:hover {
             color: #39ff14;
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            text-shadow: 0 0 15px rgba(57, 255, 20, 0.5);
         }
         .nav-link.active {
             color: #39ff14;
-            text-shadow: 0 0 10px #39ff14;
+            text-shadow: 0 0 15px #39ff14;
+        }
+        .nav-link.active::after {
+            width: 80%;
         }
         .section {
             opacity: 0;
@@ -103,8 +140,62 @@
         }
         .flip-card-back {
             transform: rotateY(180deg);
-            background: #39ff14;
-            color: #0a0a23;
+            background: #0a0a23;
+            color: #fff;
+            cursor: pointer;
+            overflow: hidden;
+            padding: 0;
+        }
+        .flip-card-back img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+        .flip-card-back:hover img {
+            transform: scale(1.1);
+        }
+        .flip-card-back a {
+            display: block;
+            width: 100%;
+            height: 100%;
+            text-decoration: none;
+            position: relative;
+        }
+        .certificate-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+        .certificate-pdf {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 10px;
+            background: white;
+        }
+        .pdf-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        .pdf-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a3a 0%, #2c5364 100%);
+            color: #39ff14;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 10px;
+        }
+        .pdf-placeholder:hover {
+            background: linear-gradient(135deg, #2c5364 0%, #1a1a3a 100%);
         }
         #particles-js {
             position: fixed;
@@ -115,26 +206,67 @@
             z-index: -1;
         }
         .hero-emoji {
-            transition: transform 0.3s ease;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 3px solid transparent;
+            background: linear-gradient(135deg, rgba(57, 255, 20, 0.2), rgba(0, 255, 136, 0.2));
+            box-shadow: 0 0 40px rgba(57, 255, 20, 0.3), inset 0 0 40px rgba(57, 255, 20, 0.1);
         }
         .hero-emoji:hover {
-            transform: scale(1.2) rotate(10deg);
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 60px rgba(57, 255, 20, 0.5), inset 0 0 60px rgba(57, 255, 20, 0.2);
+            border-color: #39ff14;
+        }
+        .hero-gradient-text {
+            background: linear-gradient(135deg, #39ff14 0%, #00ff88 50%, #39ff14 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 3s ease infinite;
+        }
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
         }
         .project-card {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(135deg, rgba(26, 26, 58, 0.8), rgba(15, 15, 46, 0.8));
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(57, 255, 20, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        .project-card:hover::before {
+            left: 100%;
         }
         .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 20px rgba(57, 255, 20, 0.3);
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(57, 255, 20, 0.4), 0 0 0 1px rgba(57, 255, 20, 0.3);
+            border-color: rgba(57, 255, 20, 0.5);
         }
         .project-thumbnail {
             width: 100%;
-            height: 150px;
+            height: 180px;
             object-fit: cover;
-            border-radius: 8px;
-            margin-bottom: 1rem;
-            border: 2px solid #39ff14;
-            box-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border: 2px solid transparent;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            transition: all 0.5s ease;
+        }
+        .project-card:hover .project-thumbnail {
+            border-color: #39ff14;
+            box-shadow: 0 12px 32px rgba(57, 255, 20, 0.4);
+            transform: scale(1.05);
         }
         .contact-input {
             transition: all 0.3s ease;
@@ -185,17 +317,62 @@
         }
         .progress-bar {
             width: 100%;
-            height: 8px;
-            background: #333;
-            border-radius: 4px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
             overflow: hidden;
             margin-top: 1rem;
+            position: relative;
         }
         .progress-fill {
             height: 100%;
-            background: #39ff14;
-            transition: width 0.5s ease;
-            box-shadow: 0 0 5px #39ff14;
+            background: linear-gradient(90deg, #39ff14, #00ff88, #39ff14);
+            background-size: 200% auto;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.6), inset 0 0 10px rgba(57, 255, 20, 0.3);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        .skill-card {
+            background: linear-gradient(135deg, rgba(26, 26, 58, 0.6), rgba(15, 15, 46, 0.6));
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(57, 255, 20, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .skill-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(57, 255, 20, 0.5);
+            box-shadow: 0 15px 30px rgba(57, 255, 20, 0.3);
+        }
+        .skill-card:hover::before {
+            opacity: 1;
         }
     </style>
 </head>
@@ -211,216 +388,402 @@
             <a href="#skills" class="nav-link text-white">Skills</a>
             <a href="#projects" class="nav-link text-white">Projects</a>
             <a href="#certifications" class="nav-link text-white">Certifications</a>
+            <a href="#publications" class="nav-link text-white">Publications</a>
             <a href="#internships" class="nav-link text-white">Internships</a>
             <a href="#achievements" class="nav-link text-white">Achievements</a>
             <a href="#contact" class="nav-link text-white">Contact</a>
         </div>
     </nav>
 
-    <section id="home" class="section min-h-screen flex items-center justify-center text-center py-20">
-        <div>
-            <div class="text-6xl hero-emoji">👩‍💻</div>
-            <h1 id="name" class="text-5xl font-bold mt-4">Hi, I'm Maria Lokandwala</h1>
-            <p id="typed-text" class="text-2xl mt-2 typed-text"></p>
-            <div class="mt-6 space-x-4">
-                <a href="#projects" class="inline-block bg-green-500 text-black py-2 px-6 rounded-full hover:bg-green-600 transition">View My Work</a>
-                <a href="#contact" class="inline-block bg-transparent border border-green-500 text-white py-2 px-6 rounded-full hover:bg-green-500 hover:text-black transition">Get In Touch</a>
+    <section id="home" class="section min-h-screen flex items-center justify-center text-center py-20 relative">
+        <div class="relative z-10">
+            <div class="w-56 h-56 mx-auto mb-10 rounded-full overflow-hidden hero-emoji">
+                <img src="MARIA.png" alt="Maria Lokandwala" class="w-full h-full object-cover">
+            </div>
+            <h1 id="name" class="text-6xl md:text-7xl font-bold mt-6 mb-4 hero-gradient-text">Hi, I'm <span class="text-white">Maria Lokandwala</span></h1>
+            <p id="typed-text" class="text-3xl md:text-4xl mt-4 typed-text font-light"></p>
+            <div class="mt-10 space-x-6 flex flex-wrap justify-center gap-4">
+                <a href="#projects" class="group inline-flex items-center gap-2 bg-gradient-to-r from-green-500 to-emerald-400 text-black py-3 px-8 rounded-full font-semibold hover:from-green-400 hover:to-emerald-300 transition-all duration-300 shadow-lg shadow-green-500/50 hover:shadow-xl hover:shadow-green-500/70 hover:scale-105">
+                    <i class="fas fa-briefcase"></i>
+                    <span>View My Work</span>
+                </a>
+                <a href="#contact" class="group inline-flex items-center gap-2 bg-transparent border-2 border-green-500 text-green-400 py-3 px-8 rounded-full font-semibold hover:bg-green-500 hover:text-black transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-green-500/50">
+                    <i class="fas fa-envelope"></i>
+                    <span>Get In Touch</span>
+                </a>
+            </div>
+            <div class="mt-16 flex justify-center space-x-8 text-sm">
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-green-400">3+</div>
+                    <div class="text-gray-400 mt-1">Years Experience</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-green-400">50+</div>
+                    <div class="text-gray-400 mt-1">Projects</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-green-400">10+</div>
+                    <div class="text-gray-400 mt-1">Certifications</div>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="about" class="section py-20">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center mb-10">About Me</h2>
-            <div class="flex flex-col md:flex-row items-center">
-                <div class="md:w-1/3 mb-6 md:mb-0">
-                    <img src="face.jpg" alt="Maria" class="rounded-full w-64 h-64 mx-auto object-cover shadow-lg">
+    <section id="about" class="section py-24">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <h2 class="text-5xl font-bold text-center mb-4 hero-gradient-text">About Me</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-green-500 to-emerald-400 mx-auto mb-12 rounded-full"></div>
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/3">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-green-500 to-emerald-400 rounded-2xl blur-xl opacity-30"></div>
+                        <div class="relative bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-2xl border border-green-500/30">
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3">
+                                    <i class="fas fa-birthday-cake text-green-400 text-xl"></i>
+                                    <div>
+                                        <div class="text-sm text-gray-400">Date of Birth</div>
+                                        <div class="font-semibold">21-08-2003</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <i class="fas fa-graduation-cap text-green-400 text-xl"></i>
+                                    <div>
+                                        <div class="text-sm text-gray-400">Specialization</div>
+                                        <div class="font-semibold">Computer Engineering</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <i class="fas fa-map-marker-alt text-green-400 text-xl"></i>
+                                    <div>
+                                        <div class="text-sm text-gray-400">Location</div>
+                                        <div class="font-semibold">Mumbai, India</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="md:w-2/3 text-center md:text-left">
-                    <h3 class="text-2xl font-semibold">Passionate Software Engineer & MCA Student</h3>
-                    <p class="mt-4 text-lg">Hi! I'm Maria Lokandwala, a tech enthusiast currently pursuing my Master of Computer Applications at MPSTME, NMIMS University. With a strong foundation in computer science and a love for problem-solving, I enjoy building innovative solutions and exploring the latest in technology.</p>
-                    <p class="mt-2">Date of Birth: 21-08-2003</p>
-                    <p>Specialization: Computer Engineering</p>
-                    <div class="flex justify-center md:justify-start mt-6 space-x-6">
-                        <div>
-                            <p class="text-3xl font-bold text-green-500">3+</p>
-                            <p>Years Experience</p>
+                <div class="lg:w-2/3 text-center lg:text-left">
+                    <h3 class="text-3xl font-bold mb-6 text-green-400">Passionate Software Engineer & MCA Student</h3>
+                    <p class="text-lg leading-relaxed mb-4 text-gray-300">Hi! I'm <span class="text-green-400 font-semibold">Maria Lokandwala</span>, a tech enthusiast currently pursuing my Master of Computer Applications at MPSTME, NMIMS University. With a strong foundation in computer science and a love for problem-solving, I enjoy building innovative solutions and exploring the latest in technology.</p>
+                    <p class="text-lg leading-relaxed text-gray-300">I'm passionate about creating scalable applications, working with cutting-edge technologies, and continuously learning to stay ahead in the ever-evolving tech landscape. My journey includes building microservices, working with cloud platforms, and developing AI-powered solutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="section py-24 bg-gray-900 bg-opacity-30">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <h2 class="text-5xl font-bold text-center mb-4 hero-gradient-text">Education</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-green-500 to-emerald-400 mx-auto mb-12 rounded-full"></div>
+            <div class="space-y-8">
+                <div class="relative group">
+                    <div class="absolute inset-0 bg-gradient-to-r from-green-500 to-emerald-400 rounded-xl blur-lg opacity-30 group-hover:opacity-50 transition"></div>
+                    <div class="relative p-8 bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl border border-green-500/30 hover:border-green-500/60 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="text-4xl">🎓</div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold text-green-400 mb-2">MPSTME, NMIMS University</h3>
+                                <p class="text-gray-300 mb-1">Master of Computer Applications</p>
+                                <p class="text-gray-400 text-sm mb-2">2024 - 2026</p>
+                                <div class="flex items-center gap-2 mt-3">
+                                    <span class="text-2xl font-bold text-green-400">9.24</span>
+                                    <span class="text-gray-400">/10 CGPA</span>
+                                </div>
+                            </div>
                         </div>
-                        <div>
-                            <p class="text-3xl font-bold text-green-500">50+</p>
-                            <p>Projects Completed</p>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <div class="absolute inset-0 bg-gradient-to-r from-green-500 to-emerald-400 rounded-xl blur-lg opacity-30 group-hover:opacity-50 transition"></div>
+                    <div class="relative p-8 bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl border border-green-500/30 hover:border-green-500/60 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="text-4xl">🎓</div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold text-green-400 mb-2">Malini Kishor Sanghvi College</h3>
+                                <p class="text-gray-300 mb-1">B.Sc. in Information Technology</p>
+                                <p class="text-gray-400 text-sm mb-2">2021 - 2024</p>
+                                <div class="flex items-center gap-2 mt-3">
+                                    <span class="text-2xl font-bold text-green-400">9.92</span>
+                                    <span class="text-gray-400">/10 CGPA</span>
+                                </div>
+                            </div>
                         </div>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <div class="absolute inset-0 bg-gradient-to-r from-green-500 to-emerald-400 rounded-xl blur-lg opacity-30 group-hover:opacity-50 transition"></div>
+                    <div class="relative p-8 bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl border border-green-500/30 hover:border-green-500/60 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="text-4xl">🎓</div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-bold text-green-400 mb-2">SVKM's Mithibai College</h3>
+                                <p class="text-gray-300 mb-1">HSC (Higher Secondary Certificate)</p>
+                                <p class="text-gray-400 text-sm mb-2">2019 - 2021</p>
+                                <div class="flex items-center gap-2 mt-3">
+                                    <span class="text-2xl font-bold text-green-400">77.83%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+    <section id="skills" class="section py-24 bg-gray-900 bg-opacity-30">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <h2 class="text-5xl font-bold text-center mb-4 hero-gradient-text">Core Skills</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-green-500 to-emerald-400 mx-auto mb-12 rounded-full"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="skill-card p-8 rounded-xl">
+                    <div class="text-5xl mb-4">💻</div>
+                    <h3 class="text-2xl font-bold mt-4 mb-3 text-green-400">Programming Languages</h3>
+                    <p class="text-gray-300 mb-4">Java, Python, C, C++, C#, PHP, JavaScript, R</p>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+                </div>
+                <div class="skill-card p-8 rounded-xl">
+                    <div class="text-5xl mb-4">🛠️</div>
+                    <h3 class="text-2xl font-bold mt-4 mb-3 text-green-400">Frameworks & Libraries</h3>
+                    <p class="text-gray-300 mb-4">React, Flask, Spring Boot, ASP.NET, JavaFX, JDBC, TensorFlow, Scikit-learn, Node.js</p>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+                </div>
+                <div class="skill-card p-8 rounded-xl">
+                    <div class="text-5xl mb-4">🗄️</div>
+                    <h3 class="text-2xl font-bold mt-4 mb-3 text-green-400">Databases & Tools</h3>
+                    <p class="text-gray-300 mb-4">MySQL, MongoDB, PL/SQL, SQLite, Android Studio, Power BI, Tableau, R-studio, Git, GitHub</p>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 80%;"></div></div>
+                </div>
+                <div class="skill-card p-8 rounded-xl">
+                    <div class="text-5xl mb-4">🌐</div>
+                    <h3 class="text-2xl font-bold mt-4 mb-3 text-green-400">Web & UI Technologies</h3>
+                    <p class="text-gray-300 mb-4">HTML, CSS, Bootstrap, ASP.NET</p>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 90%;"></div></div>
+                </div>
+                <div class="skill-card p-8 rounded-xl">
+                    <div class="text-5xl mb-4">☁️</div>
+                    <h3 class="text-2xl font-bold mt-4 mb-3 text-green-400">Cloud & DevOps</h3>
+                    <p class="text-gray-300 mb-4">AWS, Docker, Kubernetes, Jenkins, Oracle Cloud</p>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+                </div>
+                <div class="skill-card p-8 rounded-xl">
+                    <div class="text-5xl mb-4">🤝</div>
+                    <h3 class="text-2xl font-bold mt-4 mb-3 text-green-400">Soft Skills</h3>
+                    <p class="text-gray-300 mb-4">Problem-Solving, Critical Thinking, Time Management, Leadership</p>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section py-24 bg-gray-900 bg-opacity-30">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <h2 class="text-5xl font-bold text-center mb-4 hero-gradient-text">Projects</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-green-500 to-emerald-400 mx-auto mb-12 rounded-full"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="project-card p-8 rounded-xl" data-tilt>
+                    <img src="book.jpeg" alt="MealMonitor Thumbnail" class="project-thumbnail">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fas fa-utensils text-green-400"></i>
+                        <h3 class="text-2xl font-bold text-green-400">MealMonitor – Food Review Platform</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4 leading-relaxed">Microservices-based platform for NMIMS canteen allowing users to share food reviews, rate menu items, and provide real-time feedback to improve food quality through analytics.</p>
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">Microservices</span>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">Spring Boot</span>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">React</span>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">Docker</span>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">Kubernetes</span>
+                    </div>
+                    <p class="text-sm text-gray-400 italic">Tech Stack: Java 21, Spring Boot, Spring Cloud Gateway, Netflix Eureka, MySQL, React.js, TypeScript, Material-UI, Docker, Jenkins, Kubernetes, Prometheus, Grafana, Zipkin, JWT, Git</p>
+                </div>
+                <div class="project-card p-8 rounded-xl" data-tilt>
+                    <img src="book.jpeg" alt="ShelfShare Thumbnail" class="project-thumbnail">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fas fa-book text-green-400"></i>
+                        <h3 class="text-2xl font-bold text-green-400">ShelfShare – Book Renting App</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4 leading-relaxed">Mobile app for local book rentals with doorstep delivery, community connections, and sustainability focus. Features book discovery, rental tracking, and delivery management.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">Mobile</span>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">UI/UX</span>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">Community</span>
+                    </div>
+                </div>
+                <div class="project-card p-8 rounded-xl" data-tilt>
+                    <img src="tt.png" alt="SmartSlot Thumbnail" class="project-thumbnail">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fas fa-calendar-alt text-green-400"></i>
+                        <h3 class="text-2xl font-bold text-green-400">SmartSlot – Timetable Generator</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4 leading-relaxed">SMART SLOT is a smart, automated timetable generator that simplifies scheduling for students, educators, and professionals.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">WebApp</span>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">Java</span>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">SpringBoot</span>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">Hibernate</span>
+                    </div>
+                </div>
+                <div class="project-card p-8 rounded-xl" data-tilt>
+                    <img src="ward.jpeg" alt="WardrobeWizard Thumbnail" class="project-thumbnail">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fas fa-tshirt text-green-400"></i>
+                        <h3 class="text-2xl font-bold text-green-400">WardrobeWizard – AI Virtual Try-On</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4 leading-relaxed">AI-powered tool for virtual clothes try-on, custom outfit design, and home delivery, enhancing the online shopping experience.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">AI</span>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">FashionTech</span>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">E-commerce</span>
+                    </div>
+                </div>
+                <div class="project-card p-8 rounded-xl" data-tilt>
+                    <img src="edu.jpeg" alt="EducareWay Thumbnail" class="project-thumbnail">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fas fa-graduation-cap text-green-400"></i>
+                        <h3 class="text-2xl font-bold text-green-400">EducareWay – Student Resource Portal</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4 leading-relaxed">Platform for NMIMS students to access notes, tutorials, reminders, and notifications, simplifying exam preparation and resource management.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">Web</span>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">Education</span>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">Resource Hub</span>
+                    </div>
+                </div>
+                <div class="project-card p-8 rounded-xl" data-tilt>
+                    <img src="teeth.jpeg" alt="Dental Clinic Thumbnail" class="project-thumbnail">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fas fa-tooth text-green-400"></i>
+                        <h3 class="text-2xl font-bold text-green-400">Dental Clinic Management Web App</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4 leading-relaxed">Desktop web app for managing patients, appointments, and lab work. Features digital records, PDF generation, search, and printable reports.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">Electron</span>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">SQLite</span>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">PDF</span>
+                    </div>
+                </div>
+                <div class="project-card p-8 rounded-xl" data-tilt>
+                    <img src="heal.jpeg" alt="CureScan Thumbnail" class="project-thumbnail">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fas fa-heartbeat text-green-400"></i>
+                        <h3 class="text-2xl font-bold text-green-400">CureScan – Disease Detection Web App</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4 leading-relaxed">Web app using CNN, KNN, and Random Forest to detect 7 diseases from medical reports. Includes hospital locator, doctor contacts, and video consultation.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">ML</span>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">Healthcare</span>
+                        <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-semibold border border-green-500/30">Web</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="education" class="section py-20 bg-gray-900 bg-opacity-50">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center mb-10">Education</h2>
-            <div class="space-y-8">
-                <div class="p-6 bg-gray-800 rounded-lg shadow-lg">
-                    <h3 class="text-2xl font-semibold text-green-500">MPSTME, NMIMS University</h3>
-                    <p>Master of Computer Applications (2024 - 2026)</p>
-                    <p>CGPA: 9.24/10</p>
-                </div>
-                <div class="p-6 bg-gray-800 rounded-lg shadow-lg">
-                    <h3 class="text-2xl font-semibold text-green-500">Malini Kishor Sanghvi College Of Commerce And Economics</h3>
-                    <p>B.Sc. in Information Technology (2021 - 2024)</p>
-                    <p>CGPA: 9.92/10</p>
-                </div>
-                <div class="p-6 bg-gray-800 rounded-lg shadow-lg">
-                    <h3 class="text-2xl font-semibold text-green-500">SVKM's Mithibai College</h3>
-                    <p>HSC (2019 - 2021)</p>
-                    <p>77.83%</p>
-                </div Ascending
-                <div class="p-6 bg-gray-800……
-
-    <section id="skills" class="section py-20">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center mb-10">Core Skills</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg格-cols-3 gap-6">
-                <div class="p-6 bg-gray-800 rounded-lg shadow-lg">
-                    <div class="text-4xl">💻</div>
-                    <h3 class="text-xl font-semibold mt-4 text-green-500">Programming Languages</h3>
-                    <p>Java, Python, C, C++, C#, PHP, JavaScript, R</p>
-                    <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
-                </div>
-                <div class="p-6 bg-gray-800 rounded-lg shadow-lg">
-                    <div class="text-4xl">🛠️</div>
-                    <h3 class="text-xl font-semibold mt-4 text-green-500">Frameworks & Libraries</h3>
-                    <p>React, Flask, Spring Boot, ASP.NET, JavaFX, JDBC, TensorFlow, Scikit-learn, Node.js</p>
-                    <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
-                </div>
-                <div class="p-6 bg-gray-800 rounded-lg shadow-lg">
-                    <div class="text-4xl">🗄️</div>
-                    <h3 class="text-xl font-semibold mt-4 text-green-500">Databases & Tools</h3>
-                    <p>MySQL, MongoDB, PL/SQL, SQLite, Android Studio, Power BI, Tableau, R-studio, Git, GitHub</p>
-                    <div class="progress-bar"><div class="progress-fill" style="width: 80%;"></div></div>
-                </div>
-                <div class="p-6 bg-gray-800 rounded-lg shadow-lg">
-                    <div class="text-4xl">🌐</div>
-                    <h3 class="text-xl font-semibold mt-4 text-green-500">Web & UI Technologies</h3>
-                    <p>HTML, CSS, Bootstrap, ASP.NET</p>
-                    <div class="progress-bar"><div class="progress-fill" style="width: 90%;"></div></div>
-                </div>
-                <div class="p-6 bg-gray-800 rounded-lg shadow-lg">
-                    <div class="text-4xl">🤝</div>
-                    <h3 class="text-xl font-semibold mt-4 text-green-500">Soft Skills</h3>
-                    <p>Problem-Solving, Critical Thinking, Time Management, Leadership</p>
-                    <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects" class="section py-20 bg-gray-900 bg-opacity-50">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center mb-10">Projects</h2>
+    <section id="certifications" class="section py-24">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <h2 class="text-5xl font-bold text-center mb-4 hero-gradient-text">Certifications</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-green-500 to-emerald-400 mx-auto mb-12 rounded-full"></div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="project-card p-6 bg-gray-800 rounded-lg shadow-lg" data-tilt>
-                    <img src="book.jpeg" alt="ShelfShare Thumbnail" class="project-thumbnail">
-                    <h3 class="text-xl font-semibold text-green-500">ShelfShare – Book Renting App (2025)</h3>
-                    <p>Mobile app for local book rentals with doorstep delivery, community connections, and sustainability focus. Features book discovery, rental tracking, and delivery management.</p>
-                    <p class="mt-2 text-green-400">Mobile | UI/UX | Community</p>
-                </div>
-                <div class="project-card p-6 bg-gray-800 rounded-lg shadow-lg" data-tilt>
-                    <img src="tt.png" alt="SmartSlot Thumbnail" class="project-thumbnail">
-                    <h3 class="text-xl font-semibold text-green-500">SmartSlot-Timetable Generator (2025)</h3>
-                    <p>SMART SLOT is a smart, automated timetable generator that simplifies scheduling for students, educators, and professionals.</p>
-                    <p class="mt-2 text-green-400">WebApp | Java | SpringBoot | Hibernate</p>
-                </div>
-                <div class="project-card p-6 bg-gray-800 rounded-lg shadow-lg" data-tilt>
-                    <img src="ward.jpeg" alt="WardrobeWizard Thumbnail" class="project-thumbnail">
-                    <h3 class="text-xl font-semibold text-green-500">WardrobeWizard – AI Virtual Try-On (2025)</h3>
-                    <p>AI-powered tool for virtual clothes try-on, custom outfit design, and home delivery, enhancing the online shopping experience.</p>
-                    <p class="mt-2 text-green-400">AI | FashionTech | E-commerce</p>
-                </div>
-                <div class="project-card p-6 bg-gray-800 rounded-lg shadow-lg" data-tilt>
-                    <img src="edu.jpeg" alt="EducareWay Thumbnail" class="project-thumbnail">
-                    <h3 class="text-xl font-semibold text-green-500">EducareWay – Student Resource Portal (2024)</h3>
-                    <p>Platform for NMIMS students to access notes, tutorials, reminders, and notifications, simplifying exam preparation and resource management.</p>
-                    <p class="mt-2 text-green-400">Web | Education | Resource Hub</p>
-                </div>
-                <div class="project-card p-6 bg-gray-800 rounded-lg shadow-lg" data-tilt>
-                    <img src="teeth.jpeg" alt="Dental Clinic Thumbnail" class="project-thumbnail">
-                    <h3 class="text-xl font-semibold text-green-500">Dental Clinic Management Web App (2024)</h3>
-                    <p>Desktop web app for managing patients, appointments, and lab work. Features digital records, PDF generation, search, and printable reports.</p>
-                    <p class="mt-2 text-green-400">Electron | SQLite | PDF</p>
-                </div>
-                <div class="project-card p-6 bg-gray-800 rounded-lg shadow-lg" data-tilt>
-                    <img src="heal.jpeg" alt="CureScan Thumbnail" class="project-thumbnail">
-                    <h3 class="text-xl font-semibold text-green-500">CureScan – Disease Detection Web App (2023)</h3>
-                    <p>Web app using CNN, KNN, and Random Forest to detect 7 diseases from medical reports. Includes hospital locator, doctor contacts, and video consultation.</p>
-                    <p class="mt-2 text-green-400">ML | Healthcare | Web</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="certifications" class="section py-20">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center mb-10">Certifications</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="flip-card h-48">
+                <div class="flip-card h-80">
                     <div class="flip-card-inner relative w-full h-full">
                         <div class="flip-card-front bg-gray-800 rounded-lg p-6 flex items-center justify-center">
                             <h3 class="text-lg font-semibold text-green-500">Oracle cloud Infrastructure-Associate</h3>
                         </div>
-                        <div class="flip-card-back p-6 flex items-center justify-center">
-                            <p>Oracle Cloud Infrastructure (OCI) certification validates your skills in cloud computing and enhances your career opportunities in a rapidly growing field.</p>
+                        <div class="flip-card-back w-full h-full">
+                            <div class="pdf-wrapper">
+                                <iframe src="ORACLE.pdf#toolbar=0&view=FitH" class="certificate-pdf" title="Oracle Certificate" allow="fullscreen"></iframe>
+                                <a href="ORACLE.pdf" target="_blank" class="absolute bottom-2 right-2 bg-green-500 text-black px-3 py-1 rounded text-sm hover:bg-green-400 transition" title="Open full certificate">View Full</a>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="flip-card h-48">
+                <div class="flip-card h-80">
                     <div class="flip-card-inner relative w-full h-full">
                         <div class="flip-card-front bg-gray-800 rounded-lg p-6 flex items-center justify-center">
                             <h3 class="text-lg font-semibold text-green-500">Deloitte-Technology Job Simulation</h3>
                         </div>
-                        <div class="flip-card-back p-6 flex items-center justify-center">
-                            <p>Completed a job simulation focusing on technology solutions and problem-solving.</p>
+                        <div class="flip-card-back w-full h-full">
+                            <div class="pdf-wrapper">
+                                <iframe src="deloittr.pdf#toolbar=0&view=FitH" class="certificate-pdf" title="Deloitte Certificate" allow="fullscreen"></iframe>
+                                <a href="deloittr.pdf" target="_blank" class="absolute bottom-2 right-2 bg-green-500 text-black px-3 py-1 rounded text-sm hover:bg-green-400 transition" title="Open full certificate">View Full</a>
+                            </div>
                         </div>
                     </div>
                 </div>
                 
-                <div class="flip-card h-48">
+                <div class="flip-card h-80">
+                    <div class="flip-card-inner relative w-full h-full">
+                        <div class="flip-card-front bg-gray-800 rounded-lg p-6 flex items-center justify-center">
+                            <h3 class="text-lg font-semibold text-green-500">AWS Academy Graduate - Cloud Architecting - Training Badge (2025)</h3>
+                        </div>
+                        <div class="flip-card-back w-full h-full p-2">
+                            <a href="aws-academy-graduate-cloud-architecting-training-ba.png" target="_blank" title="Click to view full certificate" class="w-full h-full block">
+                                <img src="aws-academy-graduate-cloud-architecting-training-ba.png" alt="AWS Academy Certificate" class="certificate-preview">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card h-80">
+                    <div class="flip-card-inner relative w-full h-full">
+                        <div class="flip-card-front bg-gray-800 rounded-lg p-6 flex items-center justify-center">
+                            <h3 class="text-lg font-semibold text-green-500">Oracle Certified AI Foundations Associate (2025)</h3>
+                        </div>
+                        <div class="flip-card-back w-full h-full">
+                            <div class="pdf-wrapper">
+                                <iframe src="ORACLE.pdf#toolbar=0&view=FitH" class="certificate-pdf" title="Oracle AI Certificate" allow="fullscreen"></iframe>
+                                <a href="ORACLE.pdf" target="_blank" class="absolute bottom-2 right-2 bg-green-500 text-black px-3 py-1 rounded text-sm hover:bg-green-400 transition" title="Open full certificate">View Full</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card h-80">
                     <div class="flip-card-inner relative w-full h-full">
                         <div class="flip-card-front bg-gray-800 rounded-lg p-6 flex items-center justify-center">
                             <h3 class="text-lg font-semibold text-green-500">GenAI Powered-Data Analytics Job Simulation - Tata (2025)</h3>
                         </div>
-                        <div class="flip-card-back p-6 flex items-center justify-center">
-                            <p>Explored generative AI applications in data analytics through a Tata simulation.</p>
+                        <div class="flip-card-back w-full h-full">
+                            <div class="pdf-wrapper">
+                                <iframe src="tata.pdf#toolbar=0&view=FitH" class="certificate-pdf" title="Tata Certificate" allow="fullscreen"></iframe>
+                                <a href="tata.pdf" target="_blank" class="absolute bottom-2 right-2 bg-green-500 text-black px-3 py-1 rounded text-sm hover:bg-green-400 transition" title="Open full certificate">View Full</a>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="flip-card h-48">
+                <div class="flip-card h-80">
                     <div class="flip-card-inner relative w-full h-full">
                         <div class="flip-card-front bg-gray-800 rounded-lg p-6 flex items-center justify-center">
                             <h3 class="text-lg font-semibold text-green-500">Google Data Analytics Professional Certificate – Coursera (2023)</h3>
                         </div>
-                        <div class="flip-card-back p-6 flex items-center justify-center">
-                            <p>Mastered data analytics skills including data visualization and analysis with Google tools.</p>
+                        <div class="flip-card-back w-full h-full">
+                            <div class="pdf-wrapper">
+                                <iframe src="data analyst course 2023.pdf#toolbar=0&view=FitH" class="certificate-pdf" title="Google Data Analytics Certificate" allow="fullscreen"></iframe>
+                                <a href="data analyst course 2023.pdf" target="_blank" class="absolute bottom-2 right-2 bg-green-500 text-black px-3 py-1 rounded text-sm hover:bg-green-400 transition" title="Open full certificate">View Full</a>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="flip-card h-48">
+                <div class="flip-card h-80">
                     <div class="flip-card-inner relative w-full h-full">
                         <div class="flip-card-front bg-gray-800 rounded-lg p-6 flex items-center justify-center">
                             <h3 class="text-lg font-semibold text-green-500">SQL and Relational Databases – IBM (2022)</h3>
                         </div>
-                        <div class="flip-card-back p-6 flex items-center justify-center">
-                            <p>Learned advanced SQL techniques and relational database management.</p>
+                        <div class="flip-card-back w-full h-full">
+                            <div class="pdf-wrapper">
+                                <iframe src="eCertificate.pdf#toolbar=0&view=FitH" class="certificate-pdf" title="IBM SQL Certificate" allow="fullscreen"></iframe>
+                                <a href="eCertificate.pdf" target="_blank" class="absolute bottom-2 right-2 bg-green-500 text-black px-3 py-1 rounded text-sm hover:bg-green-400 transition" title="Open full certificate">View Full</a>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="flip-card h-48">
+                <div class="flip-card h-80">
                     <div class="flip-card-inner relative w-full h-full">
                         <div class="flip-card-front bg-gray-800 rounded-lg p-6 flex items-center justify-center">
                             <h3 class="text-lg font-semibold text-green-500">Python Basics – IBM Developer Skills Network (2022)</h3>
                         </div>
-                        <div class="flip-card-back p-6 flex items-center justify-center">
-                            <p>Developed foundational Python programming skills for software development.</p>
+                        <div class="flip-card-back w-full h-full">
+                            <div class="pdf-wrapper">
+                                <iframe src="IBM PY0101EN Certificate _ IBM SkillsBuild.pdf#toolbar=0&view=FitH" class="certificate-pdf" title="IBM Python Certificate" allow="fullscreen"></iframe>
+                                <a href="IBM PY0101EN Certificate _ IBM SkillsBuild.pdf" target="_blank" class="absolute bottom-2 right-2 bg-green-500 text-black px-3 py-1 rounded text-sm hover:bg-green-400 transition" title="Open full certificate">View Full</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -428,9 +791,54 @@
         </div>
     </section>
 
-    <section id="internships" class="section py-20 bg-gray-900 bg-opacity-50">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center mb-10">Internships</h2>
+    <section id="publications" class="section py-24 bg-gray-900 bg-opacity-30">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <h2 class="text-5xl font-bold text-center mb-4 hero-gradient-text">Research Publications & Conferences</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-green-500 to-emerald-400 mx-auto mb-12 rounded-full"></div>
+            <p class="text-center text-lg text-gray-300 mb-10 max-w-3xl mx-auto">Presented research papers at prestigious international conferences, contributing to the advancement of machine learning and AI technologies.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="flip-card h-96">
+                    <div class="flip-card-inner relative w-full h-full">
+                        <div class="flip-card-front bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl p-6 flex flex-col items-center justify-center border border-green-500/30 hover:border-green-500/60 transition-all duration-300">
+                            <div class="text-6xl mb-4">📊</div>
+                            <h3 class="text-xl font-bold text-green-400 text-center mb-3">MIND–2025</h3>
+                            <p class="text-gray-300 text-center text-sm leading-relaxed">7th International Conference on Machine Learning, Image Processing, Network Security and Data Sciences</p>
+                            <div class="mt-4 px-4 py-2 bg-green-500/20 rounded-full border border-green-500/30">
+                                <span class="text-green-400 text-sm font-semibold">2025</span>
+                            </div>
+                        </div>
+                        <div class="flip-card-back w-full h-full p-2">
+                            <a href="mind.png" target="_blank" title="Click to view full certificate" class="w-full h-full block">
+                                <img src="mind.png" alt="MIND-2025 Conference Certificate" class="certificate-preview">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card h-96">
+                    <div class="flip-card-inner relative w-full h-full">
+                        <div class="flip-card-front bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl p-6 flex flex-col items-center justify-center border border-green-500/30 hover:border-green-500/60 transition-all duration-300">
+                            <div class="text-6xl mb-4">🤖</div>
+                            <h3 class="text-xl font-bold text-green-400 text-center mb-3">IMPACT–2025</h3>
+                            <p class="text-gray-300 text-center text-sm leading-relaxed">First International Conference on Intelligent Machine Processes and AI-Centric Technologies</p>
+                            <div class="mt-4 px-4 py-2 bg-green-500/20 rounded-full border border-green-500/30">
+                                <span class="text-green-400 text-sm font-semibold">2025</span>
+                            </div>
+                        </div>
+                        <div class="flip-card-back w-full h-full p-2">
+                            <a href="impact.png" target="_blank" title="Click to view full certificate" class="w-full h-full block">
+                                <img src="impact.png" alt="IMPACT-2025 Conference Certificate" class="certificate-preview">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="internships" class="section py-24">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <h2 class="text-5xl font-bold text-center mb-4 hero-gradient-text">Internships</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-green-500 to-emerald-400 mx-auto mb-12 rounded-full"></div>
             <div class="grid grid-cols-1 gap-6">
                 <div class="flip-card h-48">
                     <div class="flip-card-inner relative w-full h-full">
@@ -446,61 +854,120 @@
         </div>
     </section>
 
-    <section id="achievements" class="section py-20 bg-gray-900 bg-opacity-50">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center mb-10">Achievements & Leadership</h2>
-            <ul class="list-disc list-inside space-y-4 text-lg">
-                <li>Hosted NeuraNex, an intercollegiate tech event, managing stage coordination and audience engagement.</li>
-                <li>Participated in IIDES’S “ChatGPT for Growth Hacking” seminar.</li>
-                <li>Smart India Hackathon participant, working on real-world problem statements with a national team.</li>
-                <li>Attended Nomura Campus Diversity Event at Powai, gaining exposure to corporate culture and diversity initiatives.</li>
-                <li>Participated in various hackathons, like Hyphen, contributing to innovative solutions and collaborative development.</li>
-            </ul>
-        </div>
-    </section>
-
-    <section id="contact" class="section py-20">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center mb-10">Get In Touch</h2>
-            <p class="text-center text-lg mb-10">Let's connect and create something amazing together!</p>
-            <div class="flex flex-col md:flex-row gap-10">
-                <div class="md:w-1/2">
-                    <h3 class="text-2xl font-semibold mb-6 text-green-500">Contact Information</h3>
-                    <div class="space-y-4">
-                        <div class="flex items-center">
-                            <span class="text-2xl mr-4">📧</span>
-                            <p>Email: <a href="mailto:marialokhandwala7861@gmail.com" class="text-green-400">marialokhandwala7861@gmail.com</a></p>
-                        </div>
-                        <div class="flex items-center">
-                            <span class="text-2xl mr-4">💼</span>
-                            <p>LinkedIn: <a href="https://linkedin.com/in/maria-lokandwala" class="text-green-400">linkedin.com/in/maria-lokandwala</a></p>
-                        </div>
-                        <div class="flex items-center">
-                            <span class="text-2xl mr-4">🐙</span>
-                            <p>GitHub: <a href="https://github.com/marialokandwala" class="text-green-400">github.com/marialokandwala</a></p>
+    <section id="achievements" class="section py-24 bg-gray-900 bg-opacity-30">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <h2 class="text-5xl font-bold text-center mb-4 hero-gradient-text">Achievements & Leadership</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-green-500 to-emerald-400 mx-auto mb-12 rounded-full"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-6 bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl border border-green-500/30 hover:border-green-500/60 transition-all duration-300">
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-trophy text-green-400 text-2xl mt-1"></i>
+                        <div>
+                            <h3 class="text-xl font-bold text-green-400 mb-2">Event Host</h3>
+                            <p class="text-gray-300">Hosted NeuraNex, an intercollegiate tech event, managing stage coordination and audience engagement.</p>
                         </div>
                     </div>
                 </div>
-                <div class="md:w-1/2">
-                    <div class="space-y-4">
-                        <input type="text" placeholder="Name" class="contact-input w-full p-3 rounded-lg bg-gray-800 border border-gray-600 text-white focus:outline-none">
-                        <input type="email" placeholder="Email" class="contact-input w-full p-3 rounded-lg bg-gray-800 border border-gray-600 text-white focus:outline-none">
-                        <input type="text" placeholder="Subject" class="contact-input w-full p-3 rounded-lg bg-gray-800 border border-gray-600 text-white focus:outline-none">
-                        <textarea placeholder="Message" class="contact-input w-full p-3 rounded-lg bg-gray-800 border border-gray-600 text-white focus:outline-none h-32"></textarea>
-                        <button class="bg-green-500 text-black py-2 px-6 rounded-full hover:bg-green-600 transition">Send Message</button>
+                <div class="p-6 bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl border border-green-500/30 hover:border-green-500/60 transition-all duration-300">
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-graduation-cap text-green-400 text-2xl mt-1"></i>
+                        <div>
+                            <h3 class="text-xl font-bold text-green-400 mb-2">Seminar Participation</h3>
+                            <p class="text-gray-300">Participated in IIDES'S "ChatGPT for Growth Hacking" seminar.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl border border-green-500/30 hover:border-green-500/60 transition-all duration-300">
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-code text-green-400 text-2xl mt-1"></i>
+                        <div>
+                            <h3 class="text-xl font-bold text-green-400 mb-2">Smart India Hackathon</h3>
+                            <p class="text-gray-300">Participant, working on real-world problem statements with a national team.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl border border-green-500/30 hover:border-green-500/60 transition-all duration-300">
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-building text-green-400 text-2xl mt-1"></i>
+                        <div>
+                            <h3 class="text-xl font-bold text-green-400 mb-2">Corporate Exposure</h3>
+                            <p class="text-gray-300">Attended Nomura Campus Diversity Event at Powai, gaining exposure to corporate culture and diversity initiatives.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl border border-green-500/30 hover:border-green-500/60 transition-all duration-300 md:col-span-2">
+                    <div class="flex items-start gap-4">
+                        <i class="fas fa-laptop-code text-green-400 text-2xl mt-1"></i>
+                        <div>
+                            <h3 class="text-xl font-bold text-green-400 mb-2">Hackathon Participation</h3>
+                            <p class="text-gray-300">Participated in various hackathons, like Hyphen, contributing to innovative solutions and collaborative development.</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="py-10 text-center bg-gray-900 bg-opacity-50">
-        <p>© 2025 Maria Lokandwala. All rights reserved.</p>
-        <p>Built with passion and modern web technologies</p>
-        <div class="flex justify-center space-x-6 mt-4">
-            <a href="https://linkedin.com/in/maria-lokandwala" class="text-2xl text-green-500">💼</a>
-            <a href="https://github.com/marialokandwala" class="text-2xl text-green-500">🐙</a>
-            <a href="https://x.com/marialokandwala" class="text-2xl text-green-500">🐦</a>
+    <section id="contact" class="section py-24">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <h2 class="text-5xl font-bold text-center mb-4 hero-gradient-text">Get In Touch</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-green-500 to-emerald-400 mx-auto mb-6 rounded-full"></div>
+            <p class="text-center text-xl mb-12 text-gray-300">Let's connect and create something amazing together!</p>
+            <div class="flex flex-col md:flex-row gap-10">
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-semibold mb-6 text-green-500">Contact Information</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 bg-gray-800/50 rounded-xl border border-gray-700 hover:border-green-500/50 transition-all duration-300">
+                            <i class="fas fa-envelope text-green-400 text-2xl"></i>
+                            <div>
+                                <p class="text-sm text-gray-400">Email</p>
+                                <a href="mailto:marialokhandwala7861@gmail.com" class="text-green-400 hover:text-green-300 transition">marialokhandwala7861@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-gray-800/50 rounded-xl border border-gray-700 hover:border-green-500/50 transition-all duration-300">
+                            <i class="fab fa-linkedin text-green-400 text-2xl"></i>
+                            <div>
+                                <p class="text-sm text-gray-400">LinkedIn</p>
+                                <a href="https://linkedin.com/in/maria-lokandwala" target="_blank" class="text-green-400 hover:text-green-300 transition">linkedin.com/in/maria-lokandwala</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 bg-gray-800/50 rounded-xl border border-gray-700 hover:border-green-500/50 transition-all duration-300">
+                            <i class="fab fa-github text-green-400 text-2xl"></i>
+                            <div>
+                                <p class="text-sm text-gray-400">GitHub</p>
+                                <a href="https://github.com/marialokandwala" target="_blank" class="text-green-400 hover:text-green-300 transition">github.com/marialokandwala</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="space-y-4">
+                        <input type="text" placeholder="Your Name" class="contact-input w-full p-4 rounded-xl bg-gray-800/50 border border-gray-600 text-white focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 backdrop-blur-sm">
+                        <input type="email" placeholder="Your Email" class="contact-input w-full p-4 rounded-xl bg-gray-800/50 border border-gray-600 text-white focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 backdrop-blur-sm">
+                        <input type="text" placeholder="Subject" class="contact-input w-full p-4 rounded-xl bg-gray-800/50 border border-gray-600 text-white focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 backdrop-blur-sm">
+                        <textarea placeholder="Your Message" class="contact-input w-full p-4 rounded-xl bg-gray-800/50 border border-gray-600 text-white focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-500/20 h-32 backdrop-blur-sm resize-none"></textarea>
+                        <button class="w-full bg-gradient-to-r from-green-500 to-emerald-400 text-black py-3 px-8 rounded-xl font-semibold hover:from-green-400 hover:to-emerald-300 transition-all duration-300 shadow-lg shadow-green-500/50 hover:shadow-xl hover:shadow-green-500/70 hover:scale-105">
+                            <i class="fas fa-paper-plane mr-2"></i>Send Message
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center bg-gray-900 bg-opacity-50 border-t border-green-500/20">
+        <p class="text-gray-400 mb-2">© 2025 Maria Lokandwala. All rights reserved.</p>
+        <p class="text-gray-500 text-sm mb-6">Built with passion and modern web technologies</p>
+        <div class="flex justify-center space-x-6">
+            <a href="https://linkedin.com/in/maria-lokandwala" target="_blank" class="text-3xl text-green-400 hover:text-green-300 transition-all duration-300 hover:scale-125 hover:drop-shadow-lg hover:drop-shadow-green-500/50">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://github.com/marialokandwala" target="_blank" class="text-3xl text-green-400 hover:text-green-300 transition-all duration-300 hover:scale-125 hover:drop-shadow-lg hover:drop-shadow-green-500/50">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://x.com/marialokandwala" target="_blank" class="text-3xl text-green-400 hover:text-green-300 transition-all duration-300 hover:scale-125 hover:drop-shadow-lg hover:drop-shadow-green-500/50">
+                <i class="fab fa-x-twitter"></i>
+            </a>
         </div>
     </footer>
 
